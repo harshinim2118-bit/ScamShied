@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>ScamShield AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div id="auth-view" class="auth-shell">
+    <div class="auth-card">
+      <h1 data-i18n="brand">ScamShield AI</h1>
+      <p data-i18n="auth_subtitle">Sign in to scan suspicious messages, links, and screenshots.</p>
+      <div class="tab-row">
+        <button id="tab-login" class="tab active" type="button" data-i18n="login">Sign In</button>
+        <button id="tab-register" class="tab" type="button" data-i18n="register">Register</button>
+      </div>
+      <form id="auth-form">
+        <input id="auth-name" type="text" placeholder="Full Name" class="hidden" />
+        <input id="auth-email" type="email" placeholder="Email Address" required />
+        <input id="auth-password" type="password" placeholder="Password (min 8 chars)" required minlength="8" />
+        <p id="auth-error" class="error-text"></p>
+        <button type="submit" class="btn-primary" data-i18n="continue">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span class="brand-title">ScamShield AI</span>
+        <button id="new-chat-btn" class="btn-secondary" type="button" data-i18n="new_scan">+ New Scan</button>
+      </div>
+      <div id="conversation-list" class="conv-list"></div>
+      <div class="sidebar-footer">
+        <span id="user-label" class="muted"></span>
+        <button id="logout-btn" class="btn-ghost" type="button" data-i18n="logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button id="menu-btn" class="btn-ghost mobile-only" type="button">Menu</button>
+        <span data-i18n="header_title">Fraud & Phishing Analyzer</span>
+        <div class="topbar-actions">
+          <button id="lang-toggle" class="btn-ghost" type="button">தமிழ் / EN</button>
+          <button id="theme-toggle" class="btn-ghost" type="button">Theme</button>
+        </div>
+      </header>
+
+      <section id="chat-feed" class="chat-feed"></section>
+
+      <form id="scan-form" class="composer">
+        <textarea id="message-input" rows="2" placeholder="Paste suspicious SMS, WhatsApp text, email, job offer, or URL..."></textarea>
+        <div class="composer-bar">
+          <label class="file-label">
+            <input id="image-input" type="file" accept="image/*" />
+            <span id="image-name" data-i18n="upload_img">Upload Screenshot</span>
+          </label>
+          <button id="submit-btn" class="btn-primary" type="submit" data-i18n="analyze">Analyze</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

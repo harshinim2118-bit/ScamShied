@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: scamshield-ai-flask
+    runtime: docker
+    plan: free
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_SAFE_BROWSING_API_KEY
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/scamshield.db
+      - key: MODEL_PATH
+        value: /var/data/fraud_model.joblib
+    disk:
+      name: scamshield-data
+      mountPath: /var/data
+      sizeGB: 1
